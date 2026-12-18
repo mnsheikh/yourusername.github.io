@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SME | Defence Education in Unmanned &amp; Autonomous Systems</title>
+<meta name="description" content="Solution Made Easy (SME) Ltd — UK defence education provider delivering training in UAVs, UGVs, autonomous systems and battlefield planning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#05203e; --navy2:#021b32; --navy3:#0b2c52; --green:#3b9848; --green2:#45b255;
+    --light:#f4f5f9; --white:#ffffff; --ink:#05203e; --muted:#5a6b80; --line:#dde2ea; --dline:#17365a;
+    --radius:6px; --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--white);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:Inter,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.08}
+  h2{font-size:clamp(32px,4.2vw,46px);margin:18px 0 16px}
+  h2 em,h1 em{font-style:normal;color:var(--green)}
+  h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+  p.lead{color:var(--muted);max-width:640px;font-size:17px}
+  section{padding:100px 0}
+  .mono{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);border:1.5px solid var(--ink);padding:7px 14px;border-radius:3px;position:relative}
+  .eyebrow::after{content:"";position:absolute;left:14px;right:14px;bottom:-6px;height:3px;background:var(--green)}
+  .dark{background:var(--navy);color:#fff}
+  .dark p.lead,.dark p{color:#b9c6d6}
+  .dark .eyebrow{color:#fff;border-color:#fff}
+  .light{background:var(--light)}
+
+  /* stripes motif */
+  .stripes{position:absolute;pointer-events:none;width:420px;height:160px;overflow:hidden}
+  .stripes i{position:absolute;height:22px;width:620px;background:var(--green);transform:rotate(-24deg);transform-origin:left}
+  .stripes i:nth-child(1){top:150px;left:0}
+  .stripes i:nth-child(2){top:190px;left:40px;background:var(--green2);height:12px}
+  .stripes i:nth-child(3){top:215px;left:90px;background:#fff;height:6px;opacity:.9}
+
+  /* NAV */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;background:var(--navy);border-bottom:3px solid var(--green)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:12px;color:#fff}
+  .hex{width:42px;height:46px;flex:none}
+  .brand b{display:block;font-weight:800;font-size:19px;letter-spacing:.04em;line-height:1.1}
+  .brand small{display:block;font-weight:600;font-size:10px;letter-spacing:.12em;color:#b9c6d6;text-transform:uppercase}
+  nav ul{display:flex;gap:30px;list-style:none}
+  nav a{font-size:14px;font-weight:600;color:#c9d4e2;transition:color .2s}
+  nav a:hover{color:var(--green2)}
+  .btn{display:inline-block;padding:13px 24px;border-radius:var(--radius);font-weight:700;font-size:14px;letter-spacing:.02em;transition:all .2s;cursor:pointer;border:none;font-family:inherit}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover{background:var(--green2)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.45);color:#fff}
+  .btn-ghost:hover{border-color:var(--green2);color:var(--green2)}
+  .menu-toggle{display:none;background:none;border:1px solid var(--dline);color:#fff;padding:8px 12px;border-radius:var(--radius);font-size:13px;font-weight:700}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:150px 0 110px;overflow:hidden;background:linear-gradient(160deg,var(--navy3) 0%,var(--navy) 55%,var(--navy2) 100%);color:#fff}
+  .hero .stripes{right:-40px;bottom:0;width:560px;height:240px}
+  .hero .stripes i:nth-child(1){top:220px}.hero .stripes i:nth-child(2){top:262px}.hero .stripes i:nth-child(3){top:290px}
+  .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 70% 40%,#000 20%,transparent 70%)}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+  .hero .mono{color:var(--green2)}
+  .hero h1{font-size:clamp(44px,6.4vw,80px);margin:18px 0 24px}
+  .hero h1 em{color:var(--green2);display:block}
+  .hero p.lead{color:#c3cfdd}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:38px}
+  .tag{border:1.5px solid rgba(255,255,255,.3);padding:6px 12px;font-size:11px;font-weight:700;letter-spacing:.1em;color:#fff;border-radius:3px}
+
+  .radar{position:relative;aspect-ratio:1;max-width:440px;margin-left:auto;width:100%}
+  .radar svg{width:100%;height:100%}
+  .sweep{transform-origin:200px 200px;animation:spin 5s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .blip{animation:blink 2.5s ease-in-out infinite}
+  .blip:nth-of-type(2){animation-delay:.8s}.blip:nth-of-type(3){animation-delay:1.6s}
+  @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+  .readout{position:absolute;bottom:-8px;left:0;right:0;display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#9fb0c4;letter-spacing:.1em}
+
+  /* FEATURED PROGRAMME */
+  .featured{background:var(--navy2);color:#fff;padding:0;border-top:1px solid var(--dline)}
+  .feat{display:grid;grid-template-columns:1.1fr 2fr;align-items:stretch}
+  .feat-title{padding:36px 30px 36px 0;border-right:1px solid var(--dline)}
+  .feat-title .mono{color:var(--green2)}
+  .feat-title h3{font-size:26px;font-weight:800;margin:8px 0 6px;line-height:1.15}
+  .feat-title h3 span{color:var(--green2)}
+  .feat-title p{font-size:13px;color:#b9c6d6}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:30px 18px;text-align:center;border-right:1px solid var(--dline)}
+  .stat:last-child{border-right:none}
+  .stat svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.6;margin-bottom:8px}
+  .stat strong{display:block;font-size:30px;font-weight:800;line-height:1.1}
+  .stat span{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#b9c6d6}
+  .feat-bar{display:flex;flex-wrap:wrap;gap:12px 40px;background:linear-gradient(90deg,var(--green) 0%,#2f7f3c 70%,transparent 100%);padding:14px 24px;font-size:14px}
+  .feat-bar b{font-weight:700}
+
+  /* ABOUT */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+  .pillars{display:grid;gap:14px}
+  .pillar{background:var(--light);border-left:4px solid var(--green);padding:18px 22px;border-radius:0 var(--radius) var(--radius) 0}
+  .pillar h4{font-size:16px;font-weight:700;margin-bottom:4px}
+  .pillar p{color:var(--muted);font-size:15px}
+
+  /* PROGRAMMES */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 30px}
+  .tab{background:#fff;border:1.5px solid var(--line);color:var(--ink);padding:9px 18px;font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;border-radius:3px;transition:all .2s}
+  .tab:hover{border-color:var(--ink)}
+  .tab.active{background:var(--navy);border-color:var(--navy);color:#fff}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .25s,transform .25s}
+  .card:hover{box-shadow:0 14px 32px rgba(5,32,62,.12);transform:translateY(-3px)}
+  .card.hide{display:none}
+  .card-top{display:flex;justify-content:space-between;align-items:center;background:var(--navy);padding:18px 24px}
+  .card-body{padding:24px;display:flex;flex-direction:column;flex:1}
+  .icon{width:44px;height:44px;border:1.5px solid rgba(255,255,255,.35);display:grid;place-items:center;border-radius:4px}
+  .icon svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.6}
+  .level{font-size:10px;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--green);padding:5px 10px;border-radius:2px}
+  .card h3{margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15px;margin-bottom:18px}
+  .card ul{list-style:none;margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+  .card li{font-size:14px;padding:4px 0 4px 22px;position:relative;color:var(--ink)}
+  .card li::before{content:"";position:absolute;left:0;top:9px;width:12px;height:12px;border-radius:50%;background:var(--green);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Ccircle cx='6' cy='6' r='6'/%3E%3C/svg%3E")}
+  .card li::after{content:"";position:absolute;left:4px;top:11px;width:3px;height:6px;border:solid #fff;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+
+  /* PATHWAY */
+  #pathway{position:relative;overflow:hidden}
+  #pathway .stripes{right:-60px;top:-120px;transform:scaleY(-1)}
+  .pathway{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px;position:relative}
+  .stage{background:var(--navy3);border:1px solid var(--dline);border-radius:var(--radius);padding:0;display:flex;overflow:hidden}
+  .stage-num{background:var(--navy2);color:#fff;font-size:38px;font-weight:800;display:grid;place-items:center;min-width:84px}
+  .stage-txt{padding:26px 24px}
+  .stage .mono{color:var(--green2)}
+  .stage h3{margin:6px 0 10px;font-size:22px;color:#fff}
+  .stage p{font-size:15px}
+  .stage-bar{height:4px;background:var(--dline);margin-top:20px;position:relative;border-radius:2px}
+  .stage-bar i{position:absolute;inset:0 auto 0 0;background:var(--green2);border-radius:2px}
+
+  /* DELIVERY */
+  .delivery{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:46px}
+  .del{padding:28px;background:var(--light);border-radius:var(--radius);border-top:4px solid var(--green)}
+  .del .mono{font-size:28px;font-weight:800;letter-spacing:0;color:var(--navy)}
+  .del h4{font-size:19px;font-weight:800;margin:8px 0 8px}
+  .del p{color:var(--muted);font-size:14px}
+  .audience{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:20px}
+  .aud{background:var(--navy);color:#fff;padding:30px;border-radius:var(--radius);position:relative;padding-left:72px}
+  .aud::before{content:"";position:absolute;left:28px;top:32px;width:24px;height:24px;border-radius:50%;background:var(--green)}
+  .aud::after{content:"";position:absolute;left:36px;top:37px;width:6px;height:11px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .aud h4{font-size:18px;font-weight:700;margin-bottom:6px}
+  .aud p{color:#b9c6d6;font-size:15px}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px}
+  .info-row{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .info-row .mono{min-width:90px;padding-top:3px}
+  .info-row a{color:var(--green);font-weight:600}
+  form{background:#fff;border:1px solid var(--line);border-top:5px solid var(--navy);padding:34px;border-radius:var(--radius);display:grid;gap:16px;box-shadow:0 10px 30px rgba(5,32,62,.06)}
+  .form-head{background:var(--navy);color:#fff;margin:-34px -34px 6px;padding:20px 34px;display:flex;align-items:center;gap:14px}
+  .form-head .hex{width:32px;height:35px}
+  .form-head b{font-size:18px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  label{font-size:13px;font-weight:600;color:var(--ink);display:block;margin-bottom:6px}
+  input,select,textarea{width:100%;background:var(--light);border:1px solid var(--line);color:var(--ink);padding:12px 14px;font:inherit;font-size:15px;border-radius:4px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);background:#fff}
+  textarea{min-height:120px;resize:vertical}
+  .form-note{font-size:12px;color:var(--muted)}
+
+  footer{background:var(--navy);color:#b9c6d6;padding:40px 0;font-size:13px;border-top:4px solid var(--green)}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+  .foot b{color:var(--green2)}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:960px){
+    nav ul{display:none;position:absolute;top:75px;left:0;right:0;flex-direction:column;gap:0;background:var(--navy)}
+    nav ul.open{display:flex}
+    nav ul a{display:block;padding:16px 24px;border-top:1px solid var(--dline)}
+    .menu-toggle{display:block}
+    .nav .btn-primary{display:none}
+    .hero-inner,.two-col,.contact-grid,.feat{grid-template-columns:1fr}
+    .feat-title{border-right:none;border-bottom:1px solid var(--dline);padding:30px 0}
+    .radar{margin:0 auto;max-width:320px}
+    .cards,.delivery,.stats{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:none}
+    .pathway{grid-template-columns:1fr}
+  }
+  @media (max-width:620px){
+    section{padding:76px 0}
+    .cards,.delivery,.audience,.row2{grid-template-columns:1fr}
+    .hero .stripes{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){.sweep,.blip{animation:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <svg class="hex" viewBox="0 0 42 46" aria-hidden="true"><path d="M21 2 39 12.5v21L21 44 3 33.5v-21z" fill="#05203e" stroke="#3b9848" stroke-width="3"/><path d="M21 7.5 34.5 15.3v15.4L21 38.5 7.5 30.7V15.3z" fill="none" stroke="#fff" stroke-width="1.2"/><text x="21" y="27" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="11" fill="#fff">SME</text></svg>
+      <div><b>SOLUTION MADE EASY</b><small>[SME] Ltd &nbsp;|&nbsp; Swindon, United Kingdom</small></div>
+    </a>
+    <nav>
+      <ul id="menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#programmes">Programmes</a></li>
+        <li><a href="#pathway">Pathway</a></li>
+        <li><a href="#delivery">Delivery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="btn btn-primary">Enquire Now</a>
+    <button class="menu-toggle" aria-label="Open menu" onclick="document.getElementById('menu').classList.toggle('open')">MENU</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="grid-bg"></div>
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="mono">Defence Education Provider · United Kingdom</div>
+      <h1>Defence Technology <em>Training &amp; Education</em></h1>
+      <p class="lead">SME delivers specialist education in UAVs, UGVs, autonomous systems and battlefield planning. Our courses help defence personnel, industry engineers and students understand, operate and plan with the technologies that are changing modern operations.</p>
+      <div class="hero-cta">
+        <a href="#programmes" class="btn btn-primary">Explore Programmes</a>
+        <a href="#contact" class="btn btn-ghost">Request a Course Brochure</a>
+      </div>
+      <div class="hero-tags">
+        <span class="tag">UAV</span><span class="tag">UGV</span><span class="tag">AUTONOMY</span><span class="tag">ISR</span><span class="tag">MISSION PLANNING</span><span class="tag">C-UAS</span>
+      </div>
+    </div>
+    <div class="radar" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <radialGradient id="sw" cx="0" cy="0" r="1"><stop offset="0" stop-color="#45b255" stop-opacity=".45"/><stop offset="1" stop-color="#45b255" stop-opacity="0"/></radialGradient>
+          <linearGradient id="cone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#45b255" stop-opacity="0"/><stop offset="1" stop-color="#45b255" stop-opacity=".35"/></linearGradient>
+        </defs>
+        <g fill="none" stroke="rgba(255,255,255,.14)">
+          <circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="90"/><circle cx="200" cy="200" r="40"/>
+          <line x1="10" y1="200" x2="390" y2="200"/><line x1="200" y1="10" x2="200" y2="390"/>
+          <line x1="66" y1="66" x2="334" y2="334" stroke-dasharray="3 6"/><line x1="334" y1="66" x2="66" y2="334" stroke-dasharray="3 6"/>
+        </g>
+        <g class="sweep"><path d="M200 200 L390 200 A190 190 0 0 0 334 66 Z" fill="url(#cone)"/></g>
+        <g fill="#45b255">
+          <circle class="blip" cx="275" cy="120" r="4"/>
+          <circle class="blip" cx="120" cy="265" r="4"/>
+          <circle class="blip" cx="300" cy="290" r="4"/>
+        </g>
+        <g fill="none" stroke="#ffffff" stroke-width="1">
+          <rect x="266" y="111" width="18" height="18"/>
+          <path d="M120 265 L190 205 L275 120" stroke-dasharray="4 4" stroke="#45b255"/>
+        </g>
+        <circle cx="200" cy="200" r="4" fill="#ffffff"/>
+      </svg>
+      <div class="readout"><span>SECTOR: TRAINING AREA</span><span>CONTACTS: 03</span><span>STATUS: ACTIVE</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROGRAMME (from SME-TRG-UAV-001) -->
+<div class="featured">
+  <div class="wrap">
+    <div class="feat">
+      <div class="feat-title">
+        <div class="mono">Featured · SME-TRG-UAV-001</div>
+        <h3>UAV Operator <span>Training Program</span></h3>
+        <p>Multirotor &amp; fixed-wing platform track</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><strong>6</strong><span>Weeks total duration</span></div>
+        <div class="stat"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg><strong>6</strong><span>Training modules</span></div>
+        <div class="stat"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2"/><circle cx="19" cy="10" r="2"/><path d="M6 20c0-3.5 2.7-6 6-6s6 2.5 6 6M1.5 19c0-2 1.5-4 3.5-4M22.5 19c0-2-1.5-4-3.5-4"/></svg><strong>1:3</strong><span>Aircraft-to-trainee ratio</span></div>
+        <div class="stat"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><strong>80%</strong><span>Certification pass threshold</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="feat-bar"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:10px 40px;padding:0"><span><b>Next Cohort:</b> Scheduled Quarterly — 6-Week Program</span><span><b>Location:</b> At Your Site</span></div></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap two-col">
+    <div class="reveal">
+      <div class="eyebrow">About SME</div>
+      <h2>Technical knowledge put to operational use</h2>
+      <p class="lead">Solution Made Easy (SME) Ltd is a UK defence education provider. We turn complex unmanned and autonomous technologies into structured, practical learning, so every course links engineering principles to how the systems are planned, deployed and supported in the field.</p>
+      <p class="lead" style="margin-top:16px">Instructors with engineering and operational backgrounds design and deliver our programmes, drawing on real UAV and UGV system development.</p>
+    </div>
+    <div class="pillars reveal">
+      <div class="pillar"><h4>Systems-level understanding</h4><p>Learners see how airframe, propulsion, avionics, datalinks and payloads work together, not as isolated parts.</p></div>
+      <div class="pillar"><h4>Hands-on and simulation-led</h4><p>Practical labs, flight simulation and mission rehearsal back up the classroom theory.</p></div>
+      <div class="pillar"><h4>Doctrine-aware planning</h4><p>We teach unmanned capability within mission planning, airspace management and the legal and ethical frameworks around it.</p></div>
+      <div class="pillar"><h4>Tailored to your organisation</h4><p>Course content, duration and location can be adapted for military units, industry teams and academic partners.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMES -->
+<section id="programmes" class="light">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Training Programmes</div>
+      <h2>Our core <em>programmes</em></h2>
+      <p class="lead">Modular courses run from foundation awareness to advanced specialist level. Filter by domain to find the right programme.</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-filter="all">All</button>
+      <button class="tab" data-filter="air">Air</button>
+      <button class="tab" data-filter="land">Land</button>
+      <button class="tab" data-filter="autonomy">Autonomy</button>
+      <button class="tab" data-filter="planning">Planning</button>
+    </div>
+
+    <div class="cards">
+      <article class="card reveal" data-cat="air">
+        <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M2 12h20M12 4l3 8-3 8-3-8z"/><circle cx="12" cy="12" r="1.5"/></svg></div><span class="level">FOUNDATION → ADVANCED</span></div>
+        <div class="card-body">
+        <h3>UAV Systems &amp; Operations</h3>
+        <p>Design, components and operation of fixed-wing, multirotor and VTOL unmanned aircraft.</p>
+        <ul><li>Aerodynamics &amp; airframe design</li><li>Propulsion, power &amp; endurance</li><li>Flight controllers &amp; autopilots</li><li>Ground control stations &amp; datalinks</li></ul>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="land">
+        <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="7" rx="1"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M9 9V6h6v3"/></svg></div><span class="level">FOUNDATION → ADVANCED</span></div>
+        <div class="card-body">
+        <h3>UGV Systems &amp; Robotics</h3>
+        <p>Unmanned ground vehicles for logistics, reconnaissance, EOD support and force protection.</p>
+        <ul><li>Mobility: tracked vs wheeled platforms</li><li>Teleoperation &amp; control architecture</li><li>Payload &amp; manipulator integration</li><li>Terrain, survivability &amp; maintenance</li></ul>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="autonomy">
+        <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></div><span class="level">PRACTITIONER</span></div>
+        <div class="card-body">
+        <h3>Autonomous Systems &amp; AI</h3>
+        <p>How machines sense, navigate and make decisions, with human-machine teaming at the centre.</p>
+        <ul><li>Sensor fusion &amp; perception</li><li>GNSS-denied navigation</li><li>Swarming &amp; multi-agent concepts</li><li>Levels of autonomy &amp; human control</li></ul>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="planning">
+        <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></div><span class="level">PRACTITIONER</span></div>
+        <div class="card-body">
+        <h3>Battlefield &amp; Mission Planning</h3>
+        <p>Bringing unmanned assets into operational planning, from the estimate to execution.</p>
+        <ul><li>Terrain &amp; threat analysis</li><li>Airspace coordination &amp; deconfliction</li><li>Tasking, routing &amp; contingency planning</li><li>Wargaming &amp; mission rehearsal</li></ul>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="air planning">
+        <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div><span class="level">PRACTITIONER</span></div>
+        <div class="card-body">
+        <h3>ISR &amp; Payload Exploitation</h3>
+        <p>Intelligence, surveillance and reconnaissance using EO/IR, radar and other sensor payloads.</p>
+        <ul><li>Sensor selection &amp; performance</li><li>Collection planning</li><li>Imagery analysis fundamentals</li><li>Data dissemination workflows</li></ul>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="air autonomy">
+        <div class="card-top"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8 12l3 3 5-6"/></svg></div><span class="level">ADVANCED</span></div>
+        <div class="card-body">
+        <h3>Counter-UAS &amp; EW Awareness</h3>
+        <p>Understanding the threat from hostile drones and the electromagnetic environment they operate in.</p>
+        <ul><li>Threat recognition &amp; classification</li><li>Detection &amp; defeat concepts</li><li>Spectrum &amp; datalink resilience</li><li>Legal &amp; safety considerations</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PATHWAY -->
+<section id="pathway" class="dark">
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Learning Pathway</div>
+      <h2>From awareness to <em>expertise</em></h2>
+      <p class="lead">Each programme sits on a three-stage pathway, so learners and organisations can build capability step by step.</p>
+    </div>
+    <div class="pathway reveal">
+      <div class="stage">
+        <div class="stage-num">01</div>
+        <div class="stage-txt"><div class="mono">Stage 01</div>
+        <h3>Foundation</h3>
+        <p>Core terminology, system components, safety and regulatory context. Suited to new entrants, students and non-technical staff.</p>
+        <div class="stage-bar"><i style="width:33%"></i></div></div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">02</div>
+        <div class="stage-txt"><div class="mono">Stage 02</div>
+        <h3>Practitioner</h3>
+        <p>Practical operation, maintenance, simulation and mission planning for those who will deploy or support systems.</p>
+        <div class="stage-bar"><i style="width:66%"></i></div></div>
+      </div>
+      <div class="stage">
+        <div class="stage-num">03</div>
+        <div class="stage-txt"><div class="mono">Stage 03</div>
+        <h3>Advanced</h3>
+        <p>Specialist design, integration, autonomy and tactical employment for engineers, planners and instructors.</p>
+        <div class="stage-bar"><i style="width:100%"></i></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section id="delivery">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">How We Deliver</div>
+      <h2>Flexible training delivery</h2>
+    </div>
+    <div class="delivery">
+      <div class="del reveal"><div class="mono">01</div><h4>Classroom</h4><p>Instructor-led theory sessions with structured course materials and assessments.</p></div>
+      <div class="del reveal"><div class="mono">02</div><h4>Practical Labs</h4><p>Hands-on work with components, assembly, configuration and fault-finding.</p></div>
+      <div class="del reveal"><div class="mono">03</div><h4>Simulation</h4><p>Flight and mission simulation to rehearse operations safely before live activity.</p></div>
+      <div class="del reveal"><div class="mono">04</div><h4>On-Site &amp; Bespoke</h4><p>Courses delivered at your location and built around your platforms and requirements.</p></div>
+    </div>
+
+    <div class="audience reveal">
+      <div class="aud"><h4>Armed Forces &amp; Defence Units</h4><p>Capability awareness, operator and planner training for military personnel.</p></div>
+      <div class="aud"><h4>Defence Industry</h4><p>Technical upskilling for engineers, integrators and support teams.</p></div>
+      <div class="aud"><h4>Universities &amp; Students</h4><p>Applied learning that connects aerospace and robotics study to real defence systems.</p></div>
+      <div class="aud"><h4>Government &amp; Security Agencies</h4><p>Briefings on emerging unmanned threats, counter-UAS and policy.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="light">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <div class="eyebrow">Get in Touch</div>
+      <h2>Enrol a <em>crew</em></h2>
+      <p class="lead">Training is delivered at your site, on a schedule agreed with your team. Tell us about your team and objectives. We'll recommend a programme, or build one around your requirements.</p>
+      <div style="margin-top:30px">
+        <div class="info-row"><span class="mono">Email</span><a href="mailto:info@defencesme.co.uk">info@defencesme.co.uk</a></div>
+        <div class="info-row"><span class="mono">Address</span><span>23 Stallpits Road, Swindon, SN6 8BG, United Kingdom</span></div>
+        <div class="info-row"><span class="mono">Company</span><span>Solution Made Easy (SME) Ltd</span></div>
+      </div>
+    </div>
+    <form class="reveal" id="enquiry">
+      <div class="form-head"><svg class="hex" viewBox="0 0 42 46" aria-hidden="true"><path d="M21 2 39 12.5v21L21 44 3 33.5v-21z" fill="#05203e" stroke="#3b9848" stroke-width="3"/><path d="M21 7.5 34.5 15.3v15.4L21 38.5 7.5 30.7V15.3z" fill="none" stroke="#fff" stroke-width="1.2"/><text x="21" y="27" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="11" fill="#fff">SME</text></svg><b>Enrol a Crew</b></div>
+      <div class="row2">
+        <div><label for="name">Full name</label><input id="name" required></div>
+        <div><label for="org">Organisation</label><input id="org"></div>
+      </div>
+      <div class="row2">
+        <div><label for="email">Email</label><input id="email" type="email" required></div>
+        <div><label for="prog">Programme of interest</label>
+          <select id="prog">
+            <option>UAV Systems &amp; Operations</option>
+            <option>UGV Systems &amp; Robotics</option>
+            <option>Autonomous Systems &amp; AI</option>
+            <option>Battlefield &amp; Mission Planning</option>
+            <option>ISR &amp; Payload Exploitation</option>
+            <option>Counter-UAS &amp; EW Awareness</option>
+            <option>Bespoke programme</option>
+          </select>
+        </div>
+      </div>
+      <div><label for="msg">Message</label><textarea id="msg" placeholder="Number of learners, preferred dates, location, experience level..."></textarea></div>
+      <button class="btn btn-primary" type="submit">Send Enquiry</button>
+      <p class="form-note">Submitting opens your email app with the enquiry ready to send to info@defencesme.co.uk.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span><b>Solution Made Easy [SME] Ltd</b><br>23 Stallpits Road, Swindon, SN6 8BG, United Kingdom<br>© <span id="yr"></span> All rights reserved.</span>
+    <span style="text-align:right">info@defencesme.co.uk<br>Defence Education · UAV · UGV · Autonomous Systems</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // programme filter
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active')});
+      t.classList.add('active');
+      var f = t.dataset.filter;
+      document.querySelectorAll('.card').forEach(function(c){
+        var show = f === 'all' || c.dataset.cat.split(' ').indexOf(f) > -1;
+        c.classList.toggle('hide', !show);
+        if (show) c.classList.add('in');
+      });
+    });
+  });
+
+  // close mobile menu on click
+  document.querySelectorAll('#menu a').forEach(function(a){
+    a.addEventListener('click', function(){ document.getElementById('menu').classList.remove('open'); });
+  });
+
+  // reveal on scroll
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // enquiry -> mailto
+  document.getElementById('enquiry').addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = function(id){ return document.getElementById(id).value; };
+    var body = 'Name: ' + v('name') + '\nOrganisation: ' + v('org') + '\nEmail: ' + v('email') +
+               '\nProgramme: ' + v('prog') + '\n\n' + v('msg');
+    window.location.href = 'mailto:info@defencesme.co.uk?subject=' +
+      encodeURIComponent('Training enquiry: ' + v('prog')) + '&body=' + encodeURIComponent(body);
+  });
+</script>
+</body>
+</html>
